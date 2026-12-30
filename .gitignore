@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.env*
+.pytest_cache/
+*.legacy*
+!examples/*.legacy.txt
+!build_logic/bancadas/*.legacy.txt

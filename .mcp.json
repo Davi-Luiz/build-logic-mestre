@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "build-logic-mestre": {
+      "command": "uv",
+      "args": ["run", "--no-project", "--directory", "${CLAUDE_PLUGIN_ROOT}", "--with", ".[mcp]", "python", "-m", "build_logic.server"]
+    }
+  }
+}

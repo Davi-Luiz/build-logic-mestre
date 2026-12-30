@@ -1,0 +1,6 @@
+{
+  "name": "build-logic-mestre",
+  "description": "Cria Legacy Saves, procura circuitos menores e sintetiza tabelas verdade.",
+  "version": "0.3.0",
+  "skills": "./skills/"
+}

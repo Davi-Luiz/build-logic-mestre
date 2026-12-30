@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build-logic-mestre"
+version = "0.3.0"
+description = "Build Logic! Legacy Save generator and optimizer, CLI and local MCP"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<3"]
+
+[project.scripts]
+bl-otimizar = "build_logic.__main__:main"
+bl-mcp = "build_logic.server:main"
+
+[tool.setuptools]
+packages = ["build_logic"]
+
+[tool.setuptools.package-data]
+build_logic = ["bancadas/*.legacy.txt"]
