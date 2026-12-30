@@ -51,7 +51,7 @@ def catalog():
         )
     return {
         "pecas": entries,
-        "bancadas": [*bancada.MODELOS, "rgb2"],
+        "bancadas": [*bancada.MODELOS, "rgb2", "rgb2_faixas"],
         "rgb2_16x16": {"pinos": bancada.RGB2, "azul": ["G2","B1","B2"],
                         "exemplo": ["fonte", "1", "tela", "G2"]},
         "exemplo": EXAMPLE,
@@ -154,9 +154,14 @@ def generate(model=None, table="", origin=None):
     if isinstance(model, dict) and set(model)=={"bancada"}:
         if origin is not None:
             raise ValueError("Bancadas têm posição fixa. Omita origem.")
+        if model["bancada"] == "rgb2_faixas":
+            texto = (bancada.PASTA / "RGB2-faixas.legacy.txt").read_text("ascii")
+            return dict(legacy_save=texto, pecas=10, fios=29, caracteres=len(texto),
+                        sha256=hashlib.sha256(texto.encode()).hexdigest(),
+                        teste="Seis faixas R2 G2 B2 R1 G1 B1. A branca identifica o fim. Aguarde a varredura.")
         if model["bancada"] == "rgb2":
             result = generate(bancada.painel())
-            result["teste"] = "Alavancas em +X: R2 R1 G1 G2 B1 B2. Ligue as três últimas e aperte o botão azul para pintar o primeiro pixel."
+            result["teste"] = "Alavancas em +X: R2 G2 B2 R1 G1 B1. Teste uma por vez e aperte o botão para pintar o primeiro pixel."
             return result
         return bancada.gerar(model["bancada"])
     plan = None

@@ -44,7 +44,7 @@ Peça à IA “Use bl_gerar_save com o modelo de bancada rgb2 e devolva o Legacy
 ## Bancadas de EEPROM e painel RGB2 16×16
 
 Use `bl_gerar_save(modelo={"bancada":"v3"})` para a comparação de uma EEPROM ativa com duas em série. Também existem `ab` (dois testes), `v2` (oito operações) e `rgb2` (seis alavancas de cor). Nas bancadas de EEPROM, use um servidor privado vazio. A própria bancada interfere na carga. Aperte o botão verde uma vez e espere a luz verde final. Passe a exportação sem cortes a `bl_eeprom(texto=...)`. Se faltar o marcador ou algum byte, não estime o resultado. Compare os sinais da V3 antes de concluir. O indicador /serverhealth é independente.
-No painel #8, G2 B1 B2 são h i j. R2 R1 G2 são e f h, conforme a observação do jogador na V6. Use os nomes dos canais como pinos de destino no gerador. A opção cor da peça não pinta os pixels. Confirme a intensidade de cada canal isolado na bancada rgb2. No chip X, Set 6 e Save EEPROM r foram usados na gravação das bancadas.
+No painel #8, e f g h i j correspondem a R2 G2 B2 R1 G1 B1. Para azul use G2 B2 B1 (f g j). A combinação h i j produz cinza. O modelo rgb2_faixas mostra os seis canais na ordem dos pinos. No chip X, Set 6 e Save EEPROM r foram usados na gravação das bancadas.
 
 Crie **Legacy Saves** do Roblox Build Logic! com um modelo de peças e fios ou uma tabela verdade. Você também pode comparar circuitos e procurar portas repetidas. Roda com Python 3.10 ou superior. O terminal só precisa da biblioteca padrão.
 

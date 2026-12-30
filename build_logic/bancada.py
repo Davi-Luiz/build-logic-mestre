@@ -12,7 +12,7 @@ MODELOS = {
     "v3": ("AB-V3", 5, ["duas em série" if i in (2, 3, 5, 8) else "uma ativa"
                          for i in range(1, 9)]),
 }
-RGB2 = {"R2": "e", "R1": "f", "G1": "g", "G2": "h", "B1": "i", "B2": "j"}
+RGB2 = {"R2": "e", "G2": "f", "B2": "g", "R1": "h", "G1": "i", "B1": "j"}
 
 def gerar(nome):
     if not isinstance(nome, str) or nome not in MODELOS:

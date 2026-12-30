@@ -35,9 +35,13 @@ class TestBancadas(unittest.TestCase):
         self.assertFalse(sim(mem)["completa"])
 
     def test_azul(self):
-        self.assertEqual("".join(RGB2[c] for c in ("G2","B1","B2")),"hij")
+        self.assertEqual("".join(RGB2[c] for c in ("G2","B1","B2")),"fjg")
         self.assertEqual(generate({"bancada":"rgb2"})["pecas"],9)
         m={"pecas":[{"id":"u","tipo":"u","pos":[10,0,1]},
                      {"id":"t","tipo":"#8","pos":[10,0,2]}],
            "fios":[["u","1","t",p] for p in ("G2","B1","B2")]}
-        self.assertIn("^h2_11.i11.j11",generate(m)["legacy_save"])
+        self.assertIn("^f2_11.g11.j11",generate(m)["legacy_save"])
+
+    def test_rgb2_channels(self):
+        self.assertEqual(RGB2,dict(zip("R2 G2 B2 R1 G1 B1".split(),"efghij")))
+        self.assertEqual(generate({"bancada":"rgb2_faixas"})["pecas"],10)
